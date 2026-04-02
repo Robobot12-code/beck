@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-beck-black: #08090b;
+  --color-beck-charcoal: #121418;
+  --color-beck-charcoal-light: #1c1f26;
+  --color-beck-charcoal-border: #2a2e39;
+
+  --color-beck-blue: #3b82f6;
+  --color-beck-blue-bright: #60a5fa;
+  --color-beck-blue-glow: rgba(59, 130, 246, 0.25);
+  --color-beck-cyan: #06b6d4;
+
+  --color-beck-red: #ef4444;
+  --color-beck-red-glow: rgba(239, 68, 68, 0.25);
+  
+  --color-beck-yellow: #eab308;
+  --color-beck-green: #22c55e;
+  
+  --color-beck-text: #f8fafc;
+  --color-beck-text-muted: #94a3b8;
+
+  --font-sans: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Fira Code", "Roboto Mono", "Courier New", monospace;
+}
+
+@layer base {
+  html, body {
+    @apply bg-beck-black text-beck-text font-sans antialiased m-0 p-0 h-full w-full;
+  }
+  
+  #root {
+    @apply h-full;
+  }
+}
+
+@layer components {
+  /* Standard Beck Panel / Card */
+  .beck-card {
+    @apply bg-beck-charcoal border border-beck-charcoal-border rounded-lg p-6 shadow-lg shadow-black/40 transition-all duration-300;
+  }
+
+  /* Beck Interactive Button */
+  .beck-button {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-beck-blue bg-beck-blue text-white hover:bg-beck-blue-bright shadow-[0_0_15px_var(--color-beck-blue-glow)] hover:shadow-[0_0_20px_var(--color-beck-blue-glow)] disabled:pointer-events-none disabled:opacity-50 px-4 py-2;
+  }
+
+  .beck-button-outline {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-beck-blue border border-beck-charcoal-border bg-transparent hover:bg-beck-charcoal-light text-beck-text px-4 py-2;
+  }
+
+  .beck-button-danger {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-beck-red bg-beck-red text-white hover:bg-red-400 shadow-[0_0_15px_var(--color-beck-red-glow)] hover:shadow-[0_0_20px_var(--color-beck-red-glow)] disabled:pointer-events-none disabled:opacity-50 px-4 py-2;
+  }
+
+  /* Scrollbar Customization for Terminal feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-beck-black;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-beck-charcoal-border rounded;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-beck-charcoal-light;
+  }
+}
+
+/* Subtle Wolf Pattern Background (diagonal geometric grid) */
+.wolf-pattern {
+  background-image: 
+    linear-gradient(to right, rgba(42, 46, 57, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 46, 57, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
